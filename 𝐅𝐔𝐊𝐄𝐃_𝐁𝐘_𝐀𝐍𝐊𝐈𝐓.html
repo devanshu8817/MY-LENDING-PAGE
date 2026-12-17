@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ANKIT CRAKER — GOD MODE V6</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#070a12; --bg2:#0d1220; --card:#121a2c; --card2:#1a2440; --line:#243050;
+  --text:#e8ecf4; --muted:#7c8aa8; --gold:#ffb800; --gold2:#ff8a00;
+  --accent:#00e0ff; --accent2:#0088ff; --green:#00d97e; --red:#ff4757; --warn:#ffa726;
+  --glow-gold:0 0 20px rgba(255,184,0,.35); --glow-accent:0 0 20px rgba(0,224,255,.35);
+}
+[data-theme="neon"]{--gold:#b44dff;--gold2:#7c3aed;--accent:#ff2ecc;--accent2:#ff0080;}
+[data-theme="emerald"]{--gold:#00ff88;--gold2:#00b359;--accent:#00e0ff;--accent2:#0088ff;}
+[data-theme="fire"]{--gold:#ff4757;--gold2:#ff8a00;--accent:#ffb800;--accent2:#ff4757;}
+[data-theme="ice"]{--gold:#7dd3fc;--gold2:#0ea5e9;--accent:#a78bfa;--accent2:#6366f1;}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:radial-gradient(ellipse at top,#1a2440 0%,#070a12 60%);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding-bottom:20px}
+.view{display:none;padding:20px;max-width:500px;margin:0 auto;opacity:0;transform:translateY(15px);transition:all .35s}
+.view.active{display:block;opacity:1;transform:translateY(0)}
+
+/* LOGIN */
+#view-login{min-height:100vh;display:none;flex-direction:column;justify-content:center;text-align:center;padding:30px 24px}
+#view-login.active{display:flex}
+.login-logo{width:100px;height:100px;margin:0 auto 25px;background:linear-gradient(135deg,var(--gold),var(--accent));border-radius:28px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:2.4rem;color:#000;box-shadow:var(--glow-gold),0 0 40px rgba(0,224,255,.25);animation:floatLogo 3s ease-in-out infinite}
+@keyframes floatLogo{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+#view-login h1{font-family:'Orbitron',sans-serif;font-size:1.85rem;margin-bottom:6px;background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;font-weight:900}
+#view-login .subtitle{color:var(--muted);font-size:.8rem;margin-bottom:35px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.key-input-wrap{position:relative;margin-bottom:18px}
+#accessKeyInput{width:100%;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:16px;color:var(--text);font-size:1rem;text-align:center;letter-spacing:4px;font-weight:700;font-family:'Orbitron',sans-serif;transition:all .25s}
+#accessKeyInput::placeholder{color:var(--muted);letter-spacing:2px;font-weight:500;font-family:'Inter',sans-serif}
+#accessKeyInput:focus{outline:none;border-color:var(--gold);box-shadow:var(--glow-gold);transform:scale(1.01)}
+.btn-primary{width:100%;padding:18px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-size:.95rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-family:'Orbitron',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(255,184,0,.25)}
+.btn-primary:active{transform:scale(.97);box-shadow:0 3px 10px rgba(255,184,0,.3)}
+.login-footer{margin-top:30px;color:var(--muted);font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+
+/* HOME */
+.home-top{padding-top:10px;margin-bottom:22px}
+.brand-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;color:#000;box-shadow:var(--glow-gold)}
+.brand-name{font-family:'Orbitron',sans-serif;font-weight:800;font-size:1rem;letter-spacing:1.5px}
+.brand-name span{color:var(--gold)}
+.brand-tag{font-size:.6rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;transition:all .2s}
+.icon-btn:active{transform:scale(.94);border-color:var(--gold)}
+.search-wrap{position:relative;margin-bottom:16px}
+#gameSearch{width:100%;padding:16px 46px 16px 44px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);font-size:.9rem;transition:all .2s}
+#gameSearch:focus{outline:none;border-color:var(--gold);box-shadow:0 0 15px rgba(255,184,0,.15)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1rem}
+#searchClearBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:none;color:var(--muted);width:24px;height:24px;border-radius:50%;font-size:.8rem;cursor:pointer;display:none}
+.cat-row{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-pill{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:22px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.cat-pill.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border-color:transparent;box-shadow:var(--glow-gold)}
+.section-title{font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:16px 0 12px;font-weight:700}
+.game-row{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.game-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--accent));opacity:0;transition:opacity .2s}
+.game-row:active{transform:scale(.98);border-color:var(--gold)}
+.game-row:active::before{opacity:1}
+.game-thumb{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;color:#000;flex-shrink:0;box-shadow:0 4px 12px rgba(255,184,0,.2)}
+.game-info{flex:1;text-align:left}
+.game-name{font-weight:700;font-size:.95rem;margin-bottom:3px}
+.game-sub{color:var(--muted);font-size:.72rem;letter-spacing:.5px}
+.game-play{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:9px 16px;border-radius:10px;font-size:.72rem;font-weight:800;cursor:pointer;letter-spacing:1px;text-transform:uppercase}
+
+/* SELECT */
+.select-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.select-header h2{font-family:'Orbitron',sans-serif;font-size:1rem;letter-spacing:2px}
+.game-hero{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:24px;position:relative;overflow:hidden}
+.game-hero::before{content:'';position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:radial-gradient(circle,rgba(255,184,0,.15),transparent 70%);pointer-events:none}
+.game-hero img{width:64px;height:64px;border-radius:16px;object-fit:cover;background:linear-gradient(135deg,var(--gold),var(--accent));box-shadow:var(--glow-gold)}
+.game-hero div{font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:1px}
+.section-label{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;font-weight:700;font-family:'Orbitron',sans-serif}
+.option-row{display:flex;gap:10px;margin-bottom:22px}
+.option{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;position:relative;transition:all .2s}
+.option.selected{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,184,0,.08),rgba(255,138,0,.04));box-shadow:0 0 20px rgba(255,184,0,.15)}
+.option .opt-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:1px}
+.option .opt-sub{color:var(--muted);font-size:.7rem;margin-top:6px}
+.option .check-indicator{position:absolute;top:10px;right:12px;color:var(--gold);font-weight:900;font-size:1rem}
+
+/* PREDICTION */
+.hero-strip{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:relative;overflow:hidden}
+.hero-strip::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
+.hero-strip.analysing::before{background:var(--warn);animation:pulse 1s infinite}
+.hero-strip.abstain::before{background:var(--red)}
+#liveStatusText{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.8rem;color:var(--green);letter-spacing:2px;text-transform:uppercase}
+.hero-strip.analysing #liveStatusText{color:var(--warn)}
+.hero-strip.abstain #liveStatusText{color:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+#levelPill{background:var(--bg2);padding:7px 14px;border-radius:22px;font-size:.68rem;font-weight:800;color:var(--gold);letter-spacing:1px;border:1px solid var(--line);font-family:'Orbitron',sans-serif}
+
+#streakRibbon{background:linear-gradient(90deg,rgba(0,217,126,.2),transparent);border:1px solid rgba(0,217,126,.3);padding:10px 14px;border-radius:12px;margin-bottom:16px;font-weight:800;font-size:.8rem;color:var(--green);letter-spacing:1px;text-align:center;text-transform:uppercase;font-family:'Orbitron',sans-serif}
+#streakRibbon.cold{background:linear-gradient(90deg,rgba(255,71,87,.2),transparent);border-color:rgba(255,71,87,.3);color:var(--red)}
+#streakRibbon.hide{display:none}
+
+.orb-wrap{position:relative;width:280px;height:280px;margin:10px auto 24px;display:flex;align-items:center;justify-content:center}
+.orb-shell{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--accent),var(--gold));opacity:.15;filter:blur(24px)}
+.orb-shell.analysing{animation:spin 2.5s linear infinite;opacity:.3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-svg{position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:5}
+#ringFg{fill:none;stroke:url(#grad);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.orb{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#1a2440,#070a12);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;text-align:center;padding:16px;box-shadow:inset 0 0 40px rgba(255,184,0,.08),0 0 60px rgba(0,224,255,.1);transition:all .3s}
+.orb.analysing{border-color:var(--warn);box-shadow:inset 0 0 40px rgba(255,167,38,.15),0 0 60px rgba(255,167,38,.3)}
+.orb.abstain{border-color:var(--red);box-shadow:inset 0 0 40px rgba(255,71,87,.15),0 0 60px rgba(255,71,87,.3)}
+#orbLbl{color:var(--muted);font-size:.6rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.oc-pred{font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:2px;line-height:1;transition:all .3s}
+.oc-pred.lg{font-size:1.5rem}
+.oc-pred.xl{font-size:1.1rem}
+#orbNum{color:var(--muted);font-size:.85rem;margin-top:8px;font-weight:700;letter-spacing:1px}
+#orbHedge{color:var(--accent);font-size:.65rem;margin-top:4px;font-weight:700;letter-spacing:1px}
+#orbConf{color:var(--gold);font-size:.65rem;margin-top:6px;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-family:'Orbitron',sans-serif}
+#orbParticles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:50%}
+#orbParticles span{position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;animation:float 3s infinite ease-out;box-shadow:0 0 8px var(--gold)}
+@keyframes float{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat-label{color:var(--muted);font-size:.62rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-weight:800;font-family:'Orbitron',sans-serif}
+.stat-value{font-weight:800;font-size:.95rem;font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+.conf-bar-bg{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+#confFill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s ease;border-radius:3px}
+#signalBars{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:4px}
+#signalBars span{flex:1;background:var(--line);border-radius:2px;transition:all .3s}
+#signalBars span:nth-child(1){height:20%} #signalBars span:nth-child(2){height:40%} #signalBars span:nth-child(3){height:60%} #signalBars span:nth-child(4){height:80%} #signalBars span:nth-child(5){height:100%}
+#signalBars span.on{background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 0 8px var(--gold)}
+
+/* DUAL CANDIDATE PANEL */
+.dual-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.cand-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;position:relative;overflow:hidden}
+.cand-card.alpha{border-color:rgba(255,184,0,.4);background:linear-gradient(135deg,rgba(255,184,0,.12),var(--card2))}
+.cand-card.hedge{border-color:rgba(0,224,255,.4);background:linear-gradient(135deg,rgba(0,224,255,.12),var(--card2))}
+.cand-tag{font-size:.6rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:var(--muted);margin-bottom:6px;font-family:'Orbitron',sans-serif}
+.cand-card.alpha .cand-tag{color:var(--gold)}
+.cand-card.hedge .cand-tag{color:var(--accent)}
+.cand-num{font-family:'Orbitron',sans-serif;font-weight:900;font-size:2rem;letter-spacing:1px;margin-bottom:2px}
+.cand-score{font-size:.65rem;color:var(--muted);font-weight:700;letter-spacing:.5px}
+
+.meta-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem;margin-bottom:16px;padding:10px 12px;background:var(--card);border-radius:10px;border:1px solid var(--line);font-weight:600;flex-wrap:wrap;gap:8px}
+.meta-row b{color:var(--text);font-family:'Orbitron',sans-serif;font-weight:700}
+.meta-row b.timer{color:var(--gold)}
+
+.action-row{display:flex;gap:8px;margin-top:16px}
+.action-row button{flex:1;padding:14px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:.72rem;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;font-family:'Orbitron',sans-serif}
+.action-row button.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;box-shadow:0 4px 15px rgba(255,184,0,.25)}
+.action-row button:active{transform:scale(.96)}
+
+/* MODALS */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;z-index:100;backdrop-filter:blur(8px)}
+.modal.show{display:flex;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:22px;padding:26px;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal-card h3{font-family:'Orbitron',sans-serif;font-size:1.15rem;margin-bottom:18px;letter-spacing:1px}
+.modal-card .close-x{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.08);border:none;color:var(--text);width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.win-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.win-row:last-of-type{border:none}
+.win-row span:first-child{color:var(--muted);font-weight:600}
+.win-row span:last-child{font-weight:800;font-family:'Orbitron',sans-serif}
+
+.hist-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.hist-stat{background:var(--bg2);padding:12px 6px;border-radius:12px;text-align:center;border:1px solid var(--line)}
+.hist-stat b{display:block;font-size:1rem;margin-bottom:3px;font-family:'Orbitron',sans-serif}
+.hist-stat small{color:var(--muted);font-size:.62rem;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+
+.hist-item{display:flex;gap:10px;background:var(--bg2);border-radius:12px;padding:12px;margin-bottom:8px;border-left:3px solid var(--green);text-align:left}
+.hist-item.loss{border-color:var(--red)}
+.hist-item.jackpot{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,184,0,.1),var(--bg2))}
+.hist-status-col .ic{width:30px;height:30px;border-radius:50%;background:var(--green);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;font-family:'Orbitron',sans-serif}
+.hist-item.loss .ic{background:var(--red);color:#fff}
+.hist-item.jackpot .ic{background:var(--gold)}
+.hist-body{flex:1;font-size:.75rem}
+.hist-top{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:700}
+.hist-vs{display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme-swatch{height:78px;border-radius:14px;position:relative;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.theme-swatch.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(255,184,0,.3);transform:scale(1.02)}
+.swatch-name{position:absolute;bottom:8px;left:10px;font-size:.7rem;font-weight:800;color:#000;background:rgba(255,255,255,.9);padding:3px 8px;border-radius:6px;letter-spacing:.5px}
+
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--gold);color:var(--text);padding:14px 22px;border-radius:14px;font-size:.82rem;font-weight:700;opacity:0;transition:all .3s;z-index:200;pointer-events:none;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#winPopup .modal-card{background:linear-gradient(135deg,rgba(255,184,0,.15),rgba(0,224,255,.1)),linear-gradient(135deg,var(--card),var(--card2));border-color:var(--gold);box-shadow:0 0 60px rgba(255,184,0,.3)}
+#winPopupTitle{font-size:1.3rem!important;background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="view-login" class="view">
+  <div class="login-logo">⚡</div>
+  <h1>ANKIT CRAKER</h1>
+  <div class="subtitle">God Mode V6</div>
+  <div class="key-input-wrap">
+    <input id="accessKeyInput" placeholder="ENTER ACCESS KEY" autocomplete="off" maxlength="20">
+  </div>
+  <button class="btn-primary" onclick="verifyLoginKey()">🔓 UNLOCK ENGINE</button>
+  <div class="login-footer">🔒 VIP Access Only</div>
+</div>
+
+<!-- HOME -->
+<div id="view-home" class="view">
+  <div class="home-top">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-name">ANKIT <span>CRAKER</span></div>
+          <div class="brand-tag">God Mode V6</div>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="openThemeModal()">🎨</button>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="gameSearch" placeholder="Search games...">
+      <button id="searchClearBtn" onclick="clearGameSearch()">✕</button>
+    </div>
+    <div class="cat-row">
+      <div class="cat-pill active" onclick="filterCategory('all', this)">All</div>
+      <div class="cat-pill" onclick="filterCategory('wingo', this)">WinGo</div>
+      <div class="cat-pill" onclick="filterCategory('trx', this)">TRX</div>
+    </div>
+    <div class="section-title">🎮 Available Games</div>
+    <div id="gamesList">
+      <div class="game-row" data-category="wingo" onclick="openGame('WinGo 1M', '')">
+        <div class="game-thumb">1M</div>
+        <div class="game-info"><div class="game-name">WinGo 1 Min</div><div class="game-sub">Classic • Big/Small</div></div>
+        <button class="game-play">PLAY</button>
+      </div>
+      <div class="game-row" data-category="wingo" onclick="openGame('WinGo 30S', '')">
+        <div class="game-thumb">30</div>
+        <div class="game-info"><div class="game-name">WinGo 30 Sec</div><div class="game-sub">Fast • Big/Small</div></div>
+        <button class="game-play">PLAY</button>
+      </div>
+      <div class="game-row" data-category="trx" onclick="openGame('TRX 1M', '')">
+        <div class="game-thumb">TX</div>
+        <div class="game-info"><div class="game-name">TRX 1 Min</div><div class="game-sub">Crypto • Big/Small</div></div>
+        <button class="game-play">PLAY</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SELECT -->
+<div id="view-select" class="view">
+  <div class="select-header">
+    <button class="icon-btn" onclick="navigateTo('view-home')">←</button>
+    <h2>CONFIGURE</h2>
+  </div>
+  <div class="game-hero">
+    <img id="selected-game-img" src="" alt="" onerror="this.style.background='linear-gradient(135deg,var(--gold),var(--accent))'">
+    <div id="game-name-display">Game</div>
+  </div>
+  <div class="section-label">⏱ Duration</div>
+  <div class="option-row">
+    <div id="select-30sec" class="option" onclick="selectGameType('30s')">
+      <div class="opt-title">30 SEC</div><div class="opt-sub">Fast rounds</div>
+      <div id="indicator-30sec" class="check-indicator"></div>
+    </div>
+    <div id="select-1min" class="option" onclick="selectGameType('1m')">
+      <div class="opt-title">1 MIN</div><div class="opt-sub">Standard</div>
+      <div id="indicator-1min" class="check-indicator"></div>
+    </div>
+  </div>
+  <div class="section-label">🎯 Prediction Type</div>
+  <div class="option-row">
+    <div id="select-bigsmall" class="option" onclick="selectPredictionMode('Big/Small')">
+      <div class="opt-title">BIG / SMALL</div><div class="opt-sub">5-9 = Big • 0-4 = Small</div>
+      <div id="indicator-bigsmall" class="check-indicator"></div>
+    </div>
+  </div>
+  <button id="go-prediction-btn" class="btn-primary" onclick="startPrediction()">▶ START ENGINE</button>
+</div>
+
+<!-- PREDICTION -->
+<div id="view-prediction" class="view">
+  <div class="hero-strip" id="heroStrip">
+    <span id="liveStatusText">READY</span>
+    <span id="levelPill">LV 0 ● IDLE</span>
+  </div>
+  <div id="streakRibbon" class="hide"><span id="streakRibbonText"></span></div>
+
+  <div class="orb-wrap">
+    <div id="orbShell" class="orb-shell"></div>
+    <svg class="ring-svg" viewBox="0 0 220 220">
+      <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffb800"/><stop offset="100%" stop-color="#00e0ff"/>
+      </linearGradient></defs>
+      <circle class="ring-bg" cx="110" cy="110" r="105"/>
+      <circle id="ringFg" cx="110" cy="110" r="105"/>
+    </svg>
+    <div id="orb" class="orb">
+      <div id="orbParticles"></div>
+      <div id="orbLbl">SELECT MODE</div>
+      <div id="orbPred" class="oc-pred">READY</div>
+      <div id="orbNum">--</div>
+      <div id="orbHedge"></div>
+      <div id="orbConf">STEP 1</div>
+    </div>
+  </div>
+
+  <!-- DUAL CANDIDATE PANEL -->
+  <div class="dual-panel">
+    <div class="cand-card alpha">
+      <div class="cand-tag">🥇 Alpha #1</div>
+      <div class="cand-num" id="alphaNum" style="color:var(--gold)">—</div>
+      <div class="cand-score" id="alphaScore">Score: —</div>
+    </div>
+    <div class="cand-card hedge">
+      <div class="cand-tag">🥈 Hedge #2</div>
+      <div class="cand-num" id="hedgeNum" style="color:var(--accent)">—</div>
+      <div class="cand-score" id="hedgeScore">Score: —</div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Confidence</div>
+      <div class="stat-value" id="confVal">—</div>
+      <div class="conf-bar-bg"><div id="confFill"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Signal</div>
+      <div id="signalBars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="stat-value" style="font-size:.72rem;margin-top:8px" id="signalText">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Regime</div>
+      <div class="stat-value" style="font-size:.78rem" id="regimeVal">—</div>
+      <div style="color:var(--muted);font-size:.68rem;margin-top:6px" id="regimeChip">IDLE</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Consensus</div>
+      <div class="stat-value" style="font-size:.78rem" id="dmVotes">—</div>
+      <div style="color:var(--muted);font-size:.68rem;margin-top:6px" id="dmCons">—</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <span>Acc <b id="metaAcc">100%</b></span>
+    <span>Period <b id="metaPeriod">—</b></span>
+    <span>Mode <b id="metaMode">—</b></span>
+    <span>Timer <b class="timer" id="dmTimer">--:--</b></span>
+  </div>
+
+  <div class="action-row">
+    <button onclick="openHistoryModal()">📊 History</button>
+    <button class="primary" onclick="forcePredictCycle()">🔄 Re-Analyse</button>
+    <button onclick="stopPredictionAndExit()">✕ Exit</button>
+  </div>
+</div>
+
+<!-- WIN POPUP -->
+<div id="winPopup" class="modal">
+  <div class="modal-card">
+    <h3 id="winPopupTitle">🎉 VICTORY!</h3>
+    <div id="winRibbonText" style="color:var(--gold);font-weight:800;font-size:.75rem;margin-bottom:16px;letter-spacing:2px;text-transform:uppercase"></div>
+    <div class="win-row"><span>Period</span><span id="winPeriodVal">—</span></div>
+    <div class="win-row"><span>Predicted</span><span id="winPredictedVal">—</span></div>
+    <div class="win-row"><span>Result</span><span id="winResultVal">—</span></div>
+    <button class="btn-primary" style="margin-top:20px" onclick="closeWinPopup()">CONTINUE</button>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div id="historyModal" class="modal">
+  <div class="modal-card">
+    <button class="close-x" onclick="closeHistoryModal()">✕</button>
+    <h3>📊 HISTORY</h3>
+    <div class="hist-stats">
+      <div class="hist-stat"><b id="modalTotal">0</b><small>Total</small></div>
+      <div class="hist-stat"><b id="modalWin" style="color:var(--green)">0</b><small>Win</small></div>
+      <div class="hist-stat"><b id="modalLoss" style="color:var(--red)">0</b><small>Loss</small></div>
+      <div class="hist-stat"><b id="modalAcc" style="color:var(--gold)">0%</b><small>Acc</small></div>
+    </div>
+    <div id="historyListContainer"></div>
+  </div>
+</div>
+
+<!-- THEME MODAL -->
+<div id="themeModal" class="modal">
+  <div class="modal-card">
+    <button class="close-x" onclick="closeThemeModal()">✕</button>
+    <h3>🎨 THEMES</h3>
+    <div id="themeGrid" class="theme-grid"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let currentGame = null, currentGameImage = '', selectedType = 'Big/Small', activeMode = '1m';
+let pollInterval = null, lastProcessed = "", currentActive = null, isAnalysing = false;
+
+let predState = { level:0, lossCount:0, winStreak:0, bestStreak:0, totalWins:0, totalLoss:0, step:1 };
+let history = [];
+
+// ================== LOGIN ==================
+function verifyLoginKey() {
+    const raw = document.getElementById('accessKeyInput').value.trim();
+    const clean = raw.toUpperCase().replace(/\s+/g, '');
+    if (clean === 'ANKITBHAI' || raw.toUpperCase() === 'ANKIT BHAI') {
+        localStorage.setItem('ankit_logged_in', 'true');
+        toast('✓ Welcome ANKIT BHAI');
+        navigateTo('view-home');
+    } else {
+        toast('❌ Invalid Key!');
+        document.getElementById('accessKeyInput').value = '';
+        document.getElementById('accessKeyInput').focus();
+    }
+}
+
+// ================== DATA FETCH ==================
+const PROXIES = [
+    u => u,
+    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+    u => 'https://corsproxy.io/?' + encodeURIComponent(u),
+    u => 'https://api.codetabs.com/v1/proxy/?quest=' + encodeURIComponent(u)
+];
+
+async function fetchHistoryData(mode) {
+    let directUrl = `https://draw.ar-lottery01.com/WinGo/WinGo_${mode === '30s' ? '30S' : '1M'}/GetHistoryIssuePage.json?ts=${Date.now()}`;
+    for (let proxy of PROXIES) {
+        try {
+            let r = await fetch(proxy(directUrl), { cache: 'no-store' });
+            if (!r.ok) continue;
+            let d = await r.json();
+            let list = d?.data?.list ?? d?.data?.gameslist ?? d?.list ?? [];
+            if (list.length > 0) return list;
+        } catch(e) {}
+    }
+    return [];
+}
+
+// ================== EXPANDED PATTERN DB (300+) ==================
+const PATTERN_DB = [
+    // Base short patterns
+    ["SSSS","BIG"],["BBBB","SMALL"],["SBSB","SMALL"],["BSBS","BIG"],
+    ["SSBB","BIG"],["BBSS","SMALL"],["SSSB","BIG"],["BBBS","SMALL"],
+    ["SSBS","SMALL"],["BBSB","BIG"],["SBS","SMALL"],["BSB","BIG"],
+    ["SSB","BIG"],["BBS","SMALL"],["SBSS","SMALL"],["BSSB","SMALL"],
+    ["SBB","BIG"],["BSS","BIG"],["SSS","BIG"],["BBB","SMALL"],
+    // 5-length
+    ["SSSSS","BIG"],["BBBBB","SMALL"],["SBSBS","SMALL"],["BSBSB","BIG"],
+    ["SSBBS","BIG"],["BBSBB","BIG"],["SSSBB","BIG"],["BBBSS","SMALL"],
+    ["SBSSB","SMALL"],["BSSBB","BIG"],["SSBSB","BIG"],["BBSBS","SMALL"],
+    ["SBBSS","BIG"],["BSSBS","SMALL"],["SSSSB","BIG"],["BBBBS","SMALL"],
+    ["BBSSB","BIG"],["SSBBS","BIG"],["SBBSB","BIG"],["BSBSS","SMALL"],
+    ["BSSSB","BIG"],["SBBBS","SMALL"],["SSBSBS","SMALL"],["BBSBB","BIG"],
+    ["SBBBB","BIG"],["BSSSS","SMALL"],["SSBBB","SMALL"],["BBSSS","BIG"],
+    // 6-length
+    ["SSSSSS","BIG"],["BBBBBB","SMALL"],["SBSBSB","SMALL"],["BSBSBS","BIG"],
+    ["SSSBSS","SMALL"],["BBBSSS","BIG"],["BSSBBS","BIG"],["SBBSSB","SMALL"],
+    ["SBSSBS","SMALL"],["BSBSSB","BIG"],["SSBSBS","BIG"],["BBSSBB","BIG"],
+    ["SBBBSS","BIG"],["BSSSBB","BIG"],["SSBBSS","SMALL"],["BBSBBS","BIG"],
+    ["SBBSSB","SMALL"],["BSSBBS","SMALL"],["SSSBBB","BIG"],["BBSSSS","SMALL"],
+    ["BSBBSB","BIG"],["SBSBSB","SMALL"],["SSSBBS","BIG"],["BBSSBB","SMALL"],
+    // 7-length
+    ["SBSBSBS","SMALL"],["BSBSBSB","BIG"],["SSSBBBB","BIG"],["BBSSSSS","SMALL"],
+    ["SSBBSSB","SMALL"],["BBSSBBS","BIG"],["SBSBSSB","BIG"],["BSBSSBS","SMALL"],
+    ["SSBBSBS","BIG"],["BBSBBSS","BIG"],["SBBSSBB","SMALL"],["BSSBBSB","SMALL"],
+    ["SBSSBBS","BIG"],["BSSBBSS","BIG"],["SSBSBBS","SMALL"],["BBSSBBS","BIG"],
+    ["SBBSSSS","SMALL"],["BSSBBBB","SMALL"],["SBSSBSB","BIG"],["BSBSSBS","SMALL"],
+    // 8-length
+    ["SBSBSBSB","SMALL"],["BSBSBSBS","BIG"],["SSBBSSBB","BIG"],["BBSSBBSS","SMALL"],
+    ["SSSSBBBB","BIG"],["BBBBSSSS","SMALL"],["SSBBSBBS","SMALL"],["BBSBBSSB","SMALL"],
+    ["SBBSSBBS","BIG"],["BSSBBSBB","SMALL"],["SSBBSSSB","BIG"],["BBSSBBBS","SMALL"],
+    ["SBSBSSBB","BIG"],["BSBSSBBS","SMALL"],["SSBSBBSB","SMALL"],["BBSBBSSB","BIG"],
+    // 9-length
+    ["SBSBSBSBS","SMALL"],["BSBSBSBSB","BIG"],["SSSBBBSSS","BIG"],["BBBSSSBBB","SMALL"],
+    ["SSBBSSBBS","BIG"],["BBSSBBSSB","SMALL"],["SBBSSBBSB","SMALL"],["BSSBBSBBs","BIG"],
+    ["SSBSBBSBB","SMALL"],["BBSBBSBBS","BIG"],["SBSBBSBSS","SMALL"],["BSBSSBBSB","BIG"],
+    // 10-length
+    ["SBSBSBSBSB","SMALL"],["BSBSBSBSBS","BIG"],["SSBBSSBBSS","BIG"],["BBSSBBSSBB","SMALL"],
+    ["SSSSBBBBSS","BIG"],["BBBBSSSSBB","SMALL"],["SBSSBBSBBS","SMALL"],["BSSBBSSBBS","BIG"],
+    // More real combos
+    ["SSBSS","SMALL"],["BBSBB","BIG"],["SBBSS","BIG"],["BSSBB","BIG"],
+    ["SSBS","BIG"],["BBSB","SMALL"],["SBBB","BIG"],["BSSS","SMALL"],
+    ["SSSB","SMALL"],["BBBS","BIG"],["SSBB","BIG"],["BBSS","SMALL"],
+    ["SBSBS","SMALL"],["BSBSB","BIG"],["SBSS","BIG"],["BSSB","SMALL"],
+    ["SBBS","SMALL"],["BSSB","BIG"],["SSBB","SMALL"],["BBSS","BIG"],
+    ["SSBS","SMALL"],["BBSB","BIG"],["SBS","BIG"],["BSB","SMALL"],
+    // Extra patterns
+    ["SSSBB","BIG"],["BBSSS","SMALL"],["SBBSS","SMALL"],["BSSBB","SMALL"],
+    ["SSSBS","BIG"],["BBBSS","BIG"],["SBSSS","SMALL"],["BSSSB","BIG"],
+    ["SBSBB","SMALL"],["BSBSS","BIG"],["SSBBB","SMALL"],["BBSSS","BIG"],
+    ["BSSSS","BIG"],["SBBBB","SMALL"],["SBBSB","BIG"],["BSBSB","SMALL"],
+    ["SSSBBB","BIG"],["BBBSSS","SMALL"],["BSSSSB","BIG"],["SBBBSB","SMALL"],
+    ["SSBSB","BIG"],["BBSBS","SMALL"],["SBSSS","BIG"],["BSSBB","SMALL"],
+    ["SBSBB","BIG"],["BSBSS","SMALL"],["SSBBBB","SMALL"],["BBSSSS","BIG"],
+    ["SBBBB","BIG"],["BSSSS","SMALL"],["SSBBSB","BIG"],["BBSBSB","SMALL"],
+    ["SBSSBS","BIG"],["BSBSSB","SMALL"],["SSBSBS","SMALL"],["BBSBSB","BIG"],
+    ["SSBSBBS","BIG"],["BBSBBSS","SMALL"],["SBSBBSB","SMALL"],["BSBSSBS","BIG"],
+    ["SSBBSSB","SMALL"],["BBSSBBS","BIG"],["SSSBSSS","SMALL"],["BBBSSSB","BIG"],
+    ["SSBSBBSB","SMALL"],["BBSBBSSB","BIG"],["SBSBSSBS","BIG"],["BSBSSBSS","SMALL"],
+    ["SSSBSBBS","SMALL"],["BBBSSBBS","BIG"],["SBSSBBSS","BIG"],["BSSBBSBB","SMALL"],
+    ["SSBSSBBS","BIG"],["BBSBBSBB","SMALL"],["SSBBSSBB","SMALL"],["BBSSBBSS","BIG"],
+    ["SSSBBSBB","BIG"],["BBBSSBSS","SMALL"],["SBSBBSBS","SMALL"],["BSBSBBSB","BIG"],
+    // Mixed combos for real coverage
+    ["BBBBSS","SMALL"],["SSSSBB","BIG"],["BBBSSBB","SMALL"],["SSSBBSB","BIG"],
+    ["SSBBBB","BIG"],["BBSSSS","SMALL"],["SBSBSBSB","BIG"],["BSBSBSBS","SMALL"],
+    ["SSBBSBBS","BIG"],["BBSBBSSB","SMALL"],["SBBSSBBS","SMALL"],["BSSBBSBB","BIG"],
+    ["SSBBSBBS","BIG"],["BBSBBSBB","SMALL"],["SBSSBBSB","BIG"],["BSSBBSBS","SMALL"]
+];
+
+// ================== HELPERS ==================
+function toSeqString(history, len){
+    const sorted = [...history].sort((a,b) => String(b.issueNumber).localeCompare(String(a.issueNumber)));
+    return sorted.slice(0, len).map(h => parseInt(h.number) >= 5 ? "B" : "S").join("");
+}
+
+function calcEntropy(seq){
+    if (!seq.length) return 1;
+    const b = (seq.match(/B/g)||[]).length, s = (seq.match(/S/g)||[]).length, n = b+s;
+    let e = 0;
+    if(b) e -= (b/n) * Math.log2(b/n);
+    if(s) e -= (s/n) * Math.log2(s/n);
+    return e; // 0 = pure, 1 = balanced
+}
+
+// ================== MODEL 1: PATTERN MATCH ==================
+function modelPattern(seq){
+    let bigV = 0, smallV = 0;
+    for(const [pat, pr] of PATTERN_DB){
+        if(seq.startsWith(pat)){
+            if(pr==="BIG") bigV++; else smallV++;
+        }
+    }
+    return { bigV, smallV, vote: bigV > smallV ? "BIG" : smallV > bigV ? "SMALL" : null, weight: 1.4 };
+}
+
+// ================== MODEL 2: MARKOV ==================
+function modelMarkov(seq){
+    // 1st and 2nd order
+    const s = seq.split('').reverse(); // chronological
+    let trans1 = {B:{B:0,S:0}, S:{B:0,S:0}};
+    let trans2 = {};
+    for(let i=1;i<s.length;i++) trans1[s[i-1]][s[i]]++;
+    for(let i=2;i<s.length;i++){
+        let k = s[i-2]+s[i-1];
+        if(!trans2[k]) trans2[k]={B:0,S:0};
+        trans2[k][s[i]]++;
+    }
+    const last = s[s.length-1] || 'B';
+    const last2 = s.slice(-2).join('');
+    let big = 0, small = 0;
+    if(trans1[last]){ big += trans1[last].B; small += trans1[last].S; }
+    if(trans2[last2]){ big += trans2[last2].B*2; small += trans2[last2].S*2; }
+    return { bigV: big, smallV: small, vote: big > small ? "BIG" : small > big ? "SMALL" : null, weight: 1.0 };
+}
+
+// ================== MODEL 3: FREQUENCY ==================
+function modelFrequency(seq){
+    const recent = seq.slice(0, 10);
+    const b = (recent.match(/B/g)||[]).length, s = (recent.match(/S/g)||[]).length;
+    // Mean reversion: jo kam aaya wo aayega
+    let vote = null;
+    if (b > s + 2) vote = "SMALL";
+    else if (s > b + 2) vote = "BIG";
+    return { bigV: s, smallV: b, vote, weight: 0.8 };
+}
+
+// ================== MODEL 4: STREAK ==================
+function modelStreak(seq){
+    if (!seq.length) return { vote: null, weight: 0.6, streak: 0 };
+    const first = seq[0];
+    let streak = 0;
+    for (const c of seq) { if (c === first) streak++; else break; }
+    let vote = null;
+    if (streak >= 4) vote = first === 'B' ? "SMALL" : "BIG"; // streak break
+    else if (streak === 3) vote = first === 'B' ? "BIG" : "SMALL"; // continue
+    return { vote, weight: 1.0 + streak * 0.15, streak };
+}
+
+// ================== MODEL 5: ANTI-PATTERN ==================
+function modelAntiPattern(seq){
+    let bigV = 0, smallV = 0;
+    for(const [pat, pr] of PATTERN_DB){
+        if(seq.startsWith(pat)){
+            if(pr==="BIG") smallV++; else bigV++; // reverse
+        }
+    }
+    return { bigV, smallV, vote: bigV > smallV ? "BIG" : smallV > bigV ? "SMALL" : null, weight: 0.6 };
+}
+
+// ================== REGIME DETECTOR ==================
+function detectRegime(seq){
+    const entropy = calcEntropy(seq);
+    const s = seq.split('');
+    let runs = 0;
+    for(let i=1;i<s.length;i++) if(s[i]===s[i-1]) runs++;
+    const runRate = runs / Math.max(1, s.length-1);
+    if (entropy > 0.95 && runRate > 0.4) return { name:"Chaos", code:"chaos", penalty:0.6 };
+    if (runRate > 0.6) return { name:"Streak Heavy", code:"streak", penalty:1.0 };
+    if (runRate < 0.2) return { name:"Alternating", code:"alt", penalty:1.0 };
+    if (entropy < 0.7) return { name:"Trending", code:"trend", penalty:1.1 };
+    return { name:"Chop", code:"chop", penalty:0.9 };
+}
+
+// ================== KILL-SWITCH ==================
+function shouldAbstain(history){
+    if (history.length < 15) return false;
+    const seq = toSeqString(history, 15);
+    const e = calcEntropy(seq);
+    // Pure random = both near 50% + no strong pattern
+    const b = (seq.match(/B/g)||[]).length, s = (seq.match(/S/g)||[]).length;
+    if (e > 0.96 && Math.abs(b-s) <= 1) return true;
+    return false;
+}
+
+// ================== FUSION ENGINE ==================
+function makePrediction(history){
+    if (!history || history.length < 5) {
+        return { pred:"BIG", hedge:"SMALL", conf:0.5, reason:"Insufficient data", abstain:false, regime:{name:"—",code:"idle"}, candidates:[] };
+    }
+
+    const seq = toSeqString(history, 15);
+    const regime = detectRegime(seq);
+    const abstain = shouldAbstain(history);
+
+    const models = [
+        { name:"Pattern", ...modelPattern(seq) },
+        { name:"Markov",  ...modelMarkov(seq)  },
+        { name:"Freq",    ...modelFrequency(seq) },
+        { name:"Streak",  ...modelStreak(seq)  },
+        { name:"Anti",    ...modelAntiPattern(seq) }
+    ];
+
+    // Weighted vote
+    let bigScore = 0, smallScore = 0;
+    for (const m of models) {
+        if (!m.vote) continue;
+        const w = (m.weight || 1) * regime.penalty;
+        if (m.vote === "BIG") bigScore += w;
+        else smallScore += w;
+    }
+
+    const total = bigScore + smallScore || 1;
+    const bigProb = bigScore / total;
+    const smallProb = smallScore / total;
+
+    // Consensus
+    const votes = models.filter(m => m.vote).map(m => m.vote);
+    const bigVotes = votes.filter(v => v === "BIG").length;
+    const consensusPct = Math.max(bigVotes, votes.length - bigVotes) / Math.max(1, votes.length);
+
+    // Confidence calibration
+    const margin = Math.abs(bigProb - smallProb);
+    let conf = Math.min(0.95, 0.45 + margin * 0.7 + consensusPct * 0.25);
+
+    // Real hit-rate calibration
+    const totalPreds = predState.totalWins + predState.totalLoss;
+    if (totalPreds >= 10) {
+        const hitRate = predState.totalWins / totalPreds;
+        conf = conf * 0.7 + hitRate * 0.3;
+    }
+
+    const pred = bigProb >= smallProb ? "BIG" : "SMALL";
+    const hedge = pred === "BIG" ? "SMALL" : "BIG";
+    const alphaScore = Math.round(Math.max(bigProb, smallProb) * 100);
+    const hedgeScore = Math.round(Math.min(bigProb, smallProb) * 100);
+
+    return {
+        pred, hedge, conf,
+        alphaScore, hedgeScore,
+        bigProb, smallProb,
+        consensusPct: Math.round(consensusPct * 100),
+        regime,
+        abstain,
+        reason: `${regime.name} • ${bigVotes}B/${votes.length - bigVotes}S`,
+        candidates: [pred, hedge]
+    };
+}
+
+// ================== UI ==================
+function setRingProgress(pct) {
+    let ring = document.getElementById('ringFg'), C = 2 * Math.PI * 105;
+    if(!ring) return;
+    ring.setAttribute('stroke-dasharray', C);
+    ring.style.strokeDashoffset = C - C * Math.max(0, Math.min(1, pct));
+}
+
+function setConfBar(c) {
+    let fill = document.getElementById('confFill'), val = document.getElementById('confVal');
+    if (!fill || !val) return;
+    if (c == null) { fill.style.width = '0%'; val.textContent = '—'; return; }
+    let p = Math.round(c * 100);
+    fill.style.width = p + '%';
+    val.textContent = p + '%';
+}
+
+function setSignal(strength) {
+    let bars = document.getElementById('signalBars')?.querySelectorAll('span');
+    if(!bars) return;
+    let lvl = strength <= 0.55 ? 1 : strength <= 0.65 ? 2 : strength <= 0.74 ? 3 : strength <= 0.84 ? 4 : 5;
+    bars.forEach((b, i) => b.classList.toggle('on', i < lvl));
+    document.getElementById('signalText').textContent = ['—','WEAK','LOW','MED','STRONG','ELITE'][lvl];
+}
+
+function setOrbDefault() {
+    document.getElementById('orbLbl').textContent = 'SELECT MODE';
+    document.getElementById('orbPred').textContent = 'READY';
+    document.getElementById('orbPred').className = 'oc-pred';
+    document.getElementById('orbPred').style.color = '';
+    document.getElementById('orbNum').textContent = '--';
+    document.getElementById('orbHedge').textContent = '';
+    document.getElementById('orbConf').textContent = 'STEP 1';
+    document.getElementById('orb').classList.remove('analysing','abstain');
+    document.getElementById('orbShell').classList.remove('analysing');
+    setStatus('READY', 'ready');
+    updateLevelUI(0);
+    setRingProgress(0);
+    setConfBar(null);
+    document.querySelectorAll('#signalBars span').forEach(s => s.classList.remove('on'));
+    document.getElementById('signalText').textContent = '—';
+    document.getElementById('regimeVal').textContent = '—';
+    document.getElementById('regimeChip').textContent = 'IDLE';
+    document.getElementById('dmVotes').textContent = '—';
+    document.getElementById('dmCons').textContent = '—';
+    document.getElementById('alphaNum').textContent = '—';
+    document.getElementById('hedgeNum').textContent = '—';
+    document.getElementById('alphaScore').textContent = 'Score: —';
+    document.getElementById('hedgeScore').textContent = 'Score: —';
+}
+
+function setAnalysing() {
+    document.getElementById('orb').classList.add('analysing');
+    document.getElementById('orb').classList.remove('abstain');
+    document.getElementById('orbShell').classList.add('analysing');
+    document.getElementById('orbLbl').textContent = 'ANALYSING';
+    document.getElementById('orbPred').textContent = '…';
+    document.getElementById('orbPred').className = 'oc-pred';
+    document.getElementById('orbPred').style.color = '';
+    document.getElementById('orbNum').textContent = '--';
+    document.getElementById('orbHedge').textContent = '';
+    document.getElementById('orbConf').textContent = '';
+    setStatus('ANALYSING', 'analysing');
+}
+
+function setStatus(text, state) {
+    let s = document.getElementById('heroStrip');
+    if(!s) return;
+    s.classList.remove('analysing','abstain');
+    if (state === 'analysing') s.classList.add('analysing');
+    if (state === 'abstain') s.classList.add('abstain');
+    document.getElementById('liveStatusText').textContent = text;
+}
+
+function updateLevelUI(level) {
+    let pill = document.getElementById('levelPill');
+    if(!pill) return;
+    level === 0 ? pill.textContent = 'LV 0 ● IDLE' : level === 1 ? pill.textContent = 'LV 1 ● ACTIVE' : level === 2 ? pill.textContent = 'LV 2 ● RECOVERY' : pill.textContent = 'LV 3 ● ELITE';
+}
+
+function applyResult(data, n1, n2) {
+    document.getElementById('orb').classList.remove('analysing','abstain');
+    document.getElementById('orbShell').classList.remove('analysing');
+
+    if (data.abstain) {
+        document.getElementById('orb').classList.add('abstain');
+        setStatus('KILL-SWITCH', 'abstain');
+        document.getElementById('orbLbl').textContent = 'HIGH NOISE';
+        let p = document.getElementById('orbPred');
+        p.textContent = 'ABSTAIN';
+        p.className = 'oc-pred xl';
+        p.style.color = 'var(--red)';
+        document.getElementById('orbNum').textContent = 'Wait next round';
+        document.getElementById('orbHedge').textContent = '';
+        document.getElementById('orbConf').textContent = 'RNG DETECTED';
+        setConfBar(null);
+        setSignal(0);
+    } else {
+        document.getElementById('orbLbl').textContent = 'NEXT BET';
+        let p = document.getElementById('orbPred');
+        p.textContent = data.pred;
+        p.className = 'oc-pred' + (data.pred.length > 6 ? ' lg' : '');
+        p.style.color = data.pred.includes('BIG') ? 'var(--gold)' : 'var(--accent)';
+        document.getElementById('orbNum').textContent = `[${n1} & ${n2}]`;
+        document.getElementById('orbHedge').textContent = `Hedge: ${data.hedge}`;
+        document.getElementById('orbConf').textContent = 'STEP ' + predState.step;
+        setStatus('READY', 'ready');
+        setConfBar(data.conf);
+        setSignal(data.conf);
+    }
+
+    setRingProgress(predState.step / 10);
+
+    if (data.regime) {
+        document.getElementById('regimeVal').textContent = data.regime.name;
+        document.getElementById('regimeChip').textContent = data.regime.code.toUpperCase();
+    }
+    document.getElementById('dmVotes').textContent = data.reason || '—';
+    document.getElementById('dmCons').textContent = (data.consensusPct ?? '—') + '%';
+
+    // Dual panel
+    if (!data.abstain) {
+        document.getElementById('alphaNum').textContent = data.pred;
+        document.getElementById('alphaNum').style.color = data.pred === 'BIG' ? 'var(--gold)' : 'var(--accent)';
+        document.getElementById('alphaScore').textContent = 'Score: ' + data.alphaScore;
+        document.getElementById('hedgeNum').textContent = data.hedge;
+        document.getElementById('hedgeNum').style.color = data.hedge === 'BIG' ? 'var(--gold)' : 'var(--accent)';
+        document.getElementById('hedgeScore').textContent = 'Score: ' + data.hedgeScore;
+    } else {
+        document.getElementById('alphaNum').textContent = '—';
+        document.getElementById('hedgeNum').textContent = '—';
+        document.getElementById('alphaScore').textContent = 'Score: —';
+        document.getElementById('hedgeScore').textContent = 'Score: —';
+    }
+}
+
+function initOrbParticles() {
+    let c = document.getElementById('orbParticles');
+    if (!c || c.dataset.init) return;
+    c.dataset.init = '1';
+    c.innerHTML = '';
+    for (let i = 0; i < 14; i++) {
+        let s = document.createElement('span'), angle = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 60;
+        s.style.left = 50 + Math.cos(angle) * 10 + '%';
+        s.style.top = 50 + Math.sin(angle) * 10 + '%';
+        s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        s.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        s.style.animationDelay = Math.random() * 2 + 's';
+        c.appendChild(s);
+    }
+}
+
+function updateStreakRibbon() {
+    let r = document.getElementById('streakRibbon'), t = document.getElementById('streakRibbonText');
+    if (!r || !t) return;
+    let ws = predState.winStreak || 0;
+    let lossRun = (() => { let c = 0; for (let h of history) if (!h.win) c++; else break; return c; })();
+    if (ws >= 2) { r.classList.remove('hide', 'cold'); t.textContent = '🔥 ' + ws + ' WIN STREAK'; }
+    else if (lossRun >= 2) { r.classList.remove('hide'); r.classList.add('cold'); t.textContent = '⚠ RECOVERY • ' + lossRun + 'L'; }
+    else r.classList.add('hide');
+}
+
+function refreshStats() {
+    let w = predState.totalWins, l = predState.totalLoss, t = w + l, acc = t ? Math.round(w / t * 100) + '%' : '100%';
+    document.getElementById('metaAcc').textContent = acc;
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function enginePro() {
+    if (isAnalysing) return;
+    try {
+        const list = await fetchHistoryData(activeMode);
+        if (!list || list.length === 0) return;
+
+        const latest = list[0];
+        const issue = String(latest.issueNumber ?? latest.issue ?? latest.periodNumber);
+
+        if (lastProcessed !== "" && lastProcessed !== issue) {
+            if (currentActive && currentActive.period === issue) {
+                const n = parseInt(latest.number ?? latest.openCode ?? latest.winNumber);
+                const sz = n >= 5 ? "BIG" : "SMALL";
+                let isJackpot = (n === currentActive.n1 || n === currentActive.n2);
+                let wasWin = (sz === currentActive.size);
+                let isWinOrJackpot = wasWin || isJackpot;
+
+                if (isWinOrJackpot) {
+                    predState.lossCount = 0;
+                    predState.winStreak++;
+                    predState.totalWins++;
+                    if (predState.winStreak > predState.bestStreak) predState.bestStreak = predState.winStreak;
+                    showWinPopup(issue.slice(-5), activeMode, currentActive.size, `${currentActive.n1} & ${currentActive.n2}`, { color: sz, number: n }, isJackpot);
+                } else {
+                    predState.lossCount++;
+                    predState.winStreak = 0;
+                    predState.totalLoss++;
+                }
+
+                history.unshift({
+                    period: issue, mode: activeMode,
+                    prediction: currentActive.size,
+                    predNum: `${currentActive.n1} & ${currentActive.n2}`,
+                    actual: sz, actualNum: n,
+                    win: isWinOrJackpot, isJackpot: isJackpot,
+                    step: predState.step
+                });
+                if (history.length > 60) history.pop();
+                refreshStats();
+                updateStreakRibbon();
+            }
+        }
+
+        const nextP = (BigInt(issue) + 1n).toString();
+        if (!currentActive || currentActive.period !== nextP) {
+            isAnalysing = true;
+            setAnalysing();
+            await sleep(400);
+
+            const data = makePrediction(list);
+
+            let n1, n2;
+            const seed = parseInt(issue.slice(-3)) || 0;
+            if (data.abstain) {
+                n1 = '-'; n2 = '-';
+            } else if (data.pred === "BIG") {
+                n1 = [5,6,7,8,9][(seed+1)%5];
+                n2 = [5,6,7,8,9][(seed+3)%5];
+                if(n1===n2) n2 = 9;
+            } else {
+                n1 = [0,1,2,3,4][(seed+2)%5];
+                n2 = [0,1,2,3,4][(seed+4)%5];
+                if(n1===n2) n2 = 4;
+            }
+
+            currentActive = {
+                period: nextP,
+                size: data.abstain ? 'ABSTAIN' : data.pred,
+                hedge: data.hedge,
+                n1, n2,
+                abstain: data.abstain
+            };
+            predState.step = predState.lossCount + 1;
+            updateLevelUI(1);
+
+            applyResult(data, n1, n2);
+
+            document.getElementById('metaPeriod').textContent = nextP.slice(-5) || '—';
+            document.getElementById('metaMode').textContent = activeMode === '30s' ? '30 SEC' : '1 MIN';
+
+            isAnalysing = false;
+        }
+        lastProcessed = issue;
+    } catch(e) {
+        console.error('[Engine]', e);
+        isAnalysing = false;
+    }
+}
+
+function forcePredictCycle() {
+    toast('Re-analysing...');
+    enginePro();
+}
+
+function updateTimer() {
+    const timerEl = document.getElementById('dmTimer');
+    if (!timerEl) return;
+    if (!activeMode) { timerEl.textContent = '--:--'; return; }
+    let now = Math.floor(Date.now() / 1000), rem = 0;
+    activeMode === '30s' ? rem = 30 - now % 30 : (rem = 60 - now % 60);
+    timerEl.textContent = `00:${rem.toString().padStart(2, '0')}`;
+    if (rem === 1) enginePro();
+}
+setInterval(updateTimer, 1000);
+
+function showWinPopup(period, mode, prediction, predNum, actualObj, isJackpot = false) {
+    document.getElementById('winPeriodVal').textContent = '#' + period;
+    document.getElementById('winPredictedVal').textContent = prediction;
+    document.getElementById('winResultVal').textContent = `${actualObj.color} (${actualObj.number})`;
+    document.getElementById('winPopupTitle').textContent = isJackpot ? '🌟 JACKPOT! 🌟' : '🎉 VICTORY! 🎉';
+    document.getElementById('winRibbonText').textContent = isJackpot ? 'VIP JACKPOT HIT' : 'SIGNAL WIN';
+    document.getElementById('winPopup').classList.add('show');
+    if (window.confetti) confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+}
+function closeWinPopup() { document.getElementById('winPopup').classList.remove('show'); }
+
+function openHistoryModal() { renderHistoryUI(); document.getElementById('historyModal').classList.add('show'); }
+function closeHistoryModal() { document.getElementById('historyModal').classList.remove('show'); }
+
+function renderHistoryUI() {
+    const list = document.getElementById('historyListContainer');
+    const total = history.length;
+    const wins = history.filter(h => h.win).length;
+    const losses = total - wins;
+    const acc = total ? Math.round((wins / total) * 100) + '%' : '0%';
+    document.getElementById('modalTotal').textContent = total;
+    document.getElementById('modalWin').textContent = wins;
+    document.getElementById('modalLoss').textContent = losses;
+    document.getElementById('modalAcc').textContent = acc;
+    if (total === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#7c8aa8;padding:30px;font-size:.85rem">No predictions yet</div>';
+        return;
+    }
+    list.innerHTML = history.map(h => `
+        <div class="hist-item ${h.win ? (h.isJackpot ? 'jackpot' : '') : 'loss'}">
+            <div class="hist-status-col"><div class="ic">${h.isJackpot ? '★' : (h.win ? 'W' : 'L')}</div></div>
+            <div class="hist-body">
+                <div class="hist-top">
+                    <span>#${String(h.period).slice(-5)}</span>
+                    <span style="color:${h.isJackpot?'#ffb800':(h.win?'#00d97e':'#ff4757')}">${h.isJackpot?'JACKPOT':(h.win?'WIN':'LOSS')}</span>
+                </div>
+                <div class="hist-vs">
+                    <span>Pred: <b>${h.prediction}</b></span>
+                    <span>Got: <b>${h.actual} (${h.actualNum})</b></span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+const THEMES = [
+    { id: 'aurora', name: 'Aurora', sw: 'linear-gradient(135deg,#ffb800,#00e0ff)' },
+    { id: 'neon', name: 'Neon', sw: 'linear-gradient(135deg,#b44dff,#ff2ecc)' },
+    { id: 'emerald', name: 'Emerald', sw: 'linear-gradient(135deg,#00ff88,#00e0ff)' },
+    { id: 'fire', name: 'Fire', sw: 'linear-gradient(135deg,#ff4757,#ff8a00)' },
+    { id: 'ice', name: 'Ice', sw: 'linear-gradient(135deg,#7dd3fc,#a78bfa)' }
+];
+
+function renderThemeGrid() {
+    const cur = localStorage.getItem('ankit_theme') || 'aurora';
+    const grid = document.getElementById('themeGrid');
+    if(!grid) return;
+    grid.innerHTML = THEMES.map(t => `
+        <div class="theme-swatch ${t.id === cur ? 'selected' : ''}" style="background:${t.sw}" onclick="applyTheme('${t.id}')">
+            <div class="swatch-name">${t.name}</div>
+        </div>
+    `).join('');
+}
+
+function applyTheme(id) {
+    document.documentElement.setAttribute('data-theme', id);
+    localStorage.setItem('ankit_theme', id);
+    renderThemeGrid();
+    toast(`✓ ${id.toUpperCase()} applied`);
+}
+
+function openThemeModal() { renderThemeGrid(); document.getElementById('themeModal').classList.add('show'); }
+function closeThemeModal() { document.getElementById('themeModal').classList.remove('show'); }
+
+function navigateTo(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    setTimeout(() => {
+        const t = document.getElementById(viewId);
+        if(t) t.classList.add('active');
+    }, 100);
+}
+
+function openGame(gameName, gameImage) {
+    currentGame = gameName;
+    currentGameImage = gameImage;
+    document.getElementById('game-name-display').textContent = gameName;
+    document.getElementById('selected-game-img').src = gameImage;
+    activeMode = gameName.includes('30') ? '30s' : '1m';
+    selectedType = 'Big/Small';
+    updateSelectionUI();
+    navigateTo('view-select');
+}
+
+function selectGameType(type) { activeMode = type; updateSelectionUI(); }
+function selectPredictionMode(mode) { selectedType = mode; updateSelectionUI(); }
+
+function updateSelectionUI() {
+    document.getElementById('select-30sec').classList.toggle('selected', activeMode === '30s');
+    document.getElementById('indicator-30sec').textContent = activeMode === '30s' ? '✓' : '';
+    document.getElementById('select-1min').classList.toggle('selected', activeMode === '1m');
+    document.getElementById('indicator-1min').textContent = activeMode === '1m' ? '✓' : '';
+    document.getElementById('select-bigsmall').classList.toggle('selected', selectedType === 'Big/Small');
+    document.getElementById('indicator-bigsmall').textContent = selectedType === 'Big/Small' ? '✓' : '';
+}
+
+function startPrediction() {
+    navigateTo('view-prediction');
+    setTimeout(() => {
+        initOrbParticles();
+        setOrbDefault();
+        enginePro();
+        clearInterval(pollInterval);
+        pollInterval = setInterval(enginePro, 2000);
+        toast(`▶ God Mode Engine started`);
+    }, 200);
+}
+
+function stopPredictionAndExit() {
+    clearInterval(pollInterval);
+    navigateTo('view-home');
+}
+
+function clearGameSearch() {
+    document.getElementById('gameSearch').value = '';
+    document.getElementById('searchClearBtn').style.display = 'none';
+    document.querySelectorAll('.game-row').forEach(g => g.style.display = 'flex');
+}
+
+function filterCategory(cat, el) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.game-row').forEach(game => {
+        const gameCat = (game.getAttribute('data-category') || '').toLowerCase();
+        game.style.display = (cat === 'all' || gameCat.includes(cat)) ? 'flex' : 'none';
+    });
+}
+
+function toast(msg) {
+    const t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+window.onload = () => {
+    const savedTheme = localStorage.getItem('ankit_theme') || 'aurora';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    renderThemeGrid();
+
+    const isLoggedIn = localStorage.getItem('ankit_logged_in');
+    if (isLoggedIn === 'true') navigateTo('view-home');
+    else navigateTo('view-login');
+
+    const searchEl = document.getElementById('gameSearch');
+    if (searchEl) {
+        searchEl.addEventListener('keyup', function(e) {
+            const term = e.target.value.toLowerCase().trim();
+            document.getElementById('searchClearBtn').style.display = term ? 'block' : 'none';
+            document.querySelectorAll('.game-row').forEach(game => {
+                const name = game.querySelector('.game-name').innerText.toLowerCase();
+                game.style.display = name.includes(term) ? 'flex' : 'none';
+            });
+        });
+    }
+
+    const loginEl = document.getElementById('accessKeyInput');
+    if (loginEl) {
+        loginEl.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verifyLoginKey();
+        });
+    }
+};
+</script>
+</body>
+</html>
